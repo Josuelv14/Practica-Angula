@@ -1,0 +1,29 @@
+<section style="padding: 2rem; font-family: sans-serif;">
+  <h1>Perfil de Usuario</h1>
+  
+  <h2>{{ fullName() }}</h2>
+  <p>Edad: {{ age() }}</p>
+
+  @switch (ageCategory()) {
+    @case ('minor') { <p>Estado: <strong>Menor de edad</strong></p> }
+    @case ('young') { <p>Estado: <strong>Joven</strong></p> }
+    @case ('adult') { <p>Estado: <strong>Adulto</strong></p> }
+    @default { <p>Estado: <strong>Senior</strong></p> }
+  }
+
+  <h3>Habilidades Técnicas</h3>
+  @if (skills().length > 0) {
+    <ul>
+      @for (skill of skills(); track skill) {
+        <li>{{ skill }}</li>
+      }
+    </ul>
+  } @else {
+    <p>No hay habilidades registradas.</p>
+  }
+
+  <hr />
+  <button type="button" (click)='changeData()' style="padding: 10px; cursor: pointer;">
+    Cambiar a modo Alias
+  </button>
+</section>
