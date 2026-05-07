@@ -1,29 +1,30 @@
-<section style="padding: 2rem; font-family: sans-serif;">
-  <h1>Perfil de Usuario</h1>
+<div style="background: white; padding: 3rem; border-radius: 15px; shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 400px;">
+  <h1 style="color: var(--primary-color); margin-top: 0;">Perfil de Usuario</h1>
   
-  <h2>{{ fullName() }}</h2>
-  <p>Edad: {{ age() }}</p>
+  <div style="margin-bottom: 1.5rem;">
+    <h2 style="margin: 0;">{{ fullName() }}</h2>
+    <p style="color: #666;">Edad: {{ age() }} años</p>
+    
+    @switch (ageCategory()) {
+      @case ('minor') { <span style="background: #ffebee; color: #c62828; padding: 4px 8px; border-radius: 4px;">Menor de edad</span> }
+      @case ('young') { <span style="background: #e8f5e9; color: #2e7d32; padding: 4px 8px; border-radius: 4px;">Joven</span> }
+      @case ('adult') { <span style="background: #e3f2fd; color: #1565c0; padding: 4px 8px; border-radius: 4px;">Adulto</span> }
+      @default { <span style="background: #f3e5f5; color: #6a1b9a; padding: 4px 8px; border-radius: 4px;">Senior</span> }
+    }
+  </div>
 
-  @switch (ageCategory()) {
-    @case ('minor') { <p>Estado: <strong>Menor de edad</strong></p> }
-    @case ('young') { <p>Estado: <strong>Joven</strong></p> }
-    @case ('adult') { <p>Estado: <strong>Adulto</strong></p> }
-    @default { <p>Estado: <strong>Senior</strong></p> }
-  }
+  <h3>Habilidades</h3>
+  <ul style="padding-left: 1.5rem;">
+    @for (skill of skills(); track skill) {
+      <li style="margin-bottom: 0.5rem;">{{ skill }}</li>
+    }
+  </ul>
 
-  <h3>Habilidades Técnicas</h3>
-  @if (skills().length > 0) {
-    <ul>
-      @for (skill of skills(); track skill) {
-        <li>{{ skill }}</li>
-      }
-    </ul>
-  } @else {
-    <p>No hay habilidades registradas.</p>
-  }
-
-  <hr />
-  <button type="button" (click)='changeData()' style="padding: 10px; cursor: pointer;">
-    Cambiar a modo Alias
+  <button type="button" (click)="changeData()" style="width: 100%; margin-top: 1rem;">
+    Actualizar a Alucard
   </button>
-</section>
+  
+  <p style="text-align: center; margin-top: 1.5rem;">
+    <a routerLink="/">← Volver al Inicio</a>
+  </p>
+</div>
